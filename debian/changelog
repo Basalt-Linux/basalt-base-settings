@@ -1,0 +1,5 @@
+basalt-base-settings (1.0-1) trixie; urgency=medium
+
+  * Initial release for Basalt Server 1.0.
+
+ -- Basalt Linux <basalt@localhost>  Sat, 26 Dec 2026 18:00:00 +0500

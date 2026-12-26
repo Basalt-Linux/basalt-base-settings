@@ -1,0 +1,5 @@
+files/os-release usr/share/basalt-base-settings/
+files/motd usr/share/basalt-base-settings/
+files/issue usr/share/basalt-base-settings/
+files/basalt-logo.txt usr/share/basalt/branding/
+files/fastfetch/config.jsonc etc/xdg/fastfetch/

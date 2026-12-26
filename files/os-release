@@ -1,0 +1,10 @@
+PRETTY_NAME="Basalt Server 1.0"
+NAME="Basalt Linux"
+VERSION_ID="1.0"
+VERSION="1.0"
+VERSION_CODENAME=basalt
+ID=basalt
+ID_LIKE=debian
+HOME_URL="https://basaltlinux.gitlab.io"
+SUPPORT_URL="https://basaltlinux.gitlab.io/wiki/"
+BUG_REPORT_URL="https://github.com/Basalt-Linux"

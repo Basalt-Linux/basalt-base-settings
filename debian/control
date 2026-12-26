@@ -1,0 +1,14 @@
+Source: basalt-base-settings
+Section: admin
+Priority: optional
+Maintainer: Basalt Linux
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.0
+Homepage: https://basaltlinux.gitlab.io
+
+Package: basalt-base-settings
+Architecture: all
+Depends: ${misc:Depends}
+Description: Basalt Server base settings and branding
+ Sets the system name, terminal banner and login message
+ for Basalt Server.

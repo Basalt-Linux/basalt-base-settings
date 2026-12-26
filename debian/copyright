@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: basalt-base-settings
+Source: https://github.com/Basalt-Linux/basalt-base-settings
+
+Files: *
+Copyright: 2026 Basalt Linux
+License: GPL-3.0+

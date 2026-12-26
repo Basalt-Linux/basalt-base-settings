@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+if [ "$1" = "configure" ]; then
+    rm -f /etc/os-release
+    cp /usr/share/basalt-base-settings/os-release /etc/os-release
+    cp /usr/share/basalt-base-settings/motd /etc/motd
+    cp /usr/share/basalt-base-settings/issue /etc/issue
+    if [ ! -s /etc/hostname ] || grep -qx debian /etc/hostname; then
+        echo basalt > /etc/hostname
+    fi
+fi
+#DEBHELPER#
+exit 0

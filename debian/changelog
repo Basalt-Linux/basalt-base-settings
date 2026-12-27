@@ -2,6 +2,7 @@ basalt-base-settings (1.0-3) trixie; urgency=medium
 
   * Add lsb-release branding for Basalt Server 1.0.
   * Plain black boot menu on the installed system.
+  * Add issue.net branding.
 
  -- Basalt Linux  Sun, 27 Dec 2026 06:55:00 +0500
 

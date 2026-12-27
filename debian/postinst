@@ -6,6 +6,7 @@ if [ "$1" = "configure" ]; then
     cp /usr/share/basalt-base-settings/os-release /etc/os-release
     cp /usr/share/basalt-base-settings/issue /etc/issue
     cp /usr/share/basalt-base-settings/motd /etc/motd
+    cp /usr/share/basalt-base-settings/lsb-release /etc/lsb-release
 
     # Computer name, only when none was chosen during install.
     if [ ! -s /etc/hostname ] || grep -qx debian /etc/hostname; then
@@ -25,6 +26,10 @@ if [ "$1" = "configure" ]; then
         sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/' /etc/default/grub
         grep -q '^GRUB_CMDLINE_LINUX_DEFAULT=' /etc/default/grub || \
             echo 'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"' >> /etc/default/grub
+        # Plain black boot menu, no coloured theme.
+        sed -i 's/^GRUB_TERMINAL_OUTPUT=.*/GRUB_TERMINAL_OUTPUT="console"/' /etc/default/grub
+        grep -q '^GRUB_TERMINAL_OUTPUT=' /etc/default/grub || \
+            echo 'GRUB_TERMINAL_OUTPUT="console"' >> /etc/default/grub
         if command -v update-grub >/dev/null 2>&1; then
             update-grub || true
         fi

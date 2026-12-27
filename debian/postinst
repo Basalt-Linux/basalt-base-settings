@@ -8,6 +8,21 @@ if [ "$1" = "configure" ]; then
     if [ ! -s /etc/hostname ] || grep -qx debian /etc/hostname; then
         echo basalt > /etc/hostname
     fi
+    # Boot splash branding.
+    if command -v plymouth-set-default-theme >/dev/null 2>&1; then
+        plymouth-set-default-theme basalt || true
+    fi
+    # Boot menu branding: system name and splash screen.
+    if [ -f /etc/default/grub ]; then
+        sed -i 's/^GRUB_DISTRIBUTOR=.*/GRUB_DISTRIBUTOR="Basalt Server"/' /etc/default/grub
+        grep -q '^GRUB_DISTRIBUTOR=' /etc/default/grub || \
+            echo 'GRUB_DISTRIBUTOR="Basalt Server"' >> /etc/default/grub
+        sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/' /etc/default/grub
+        grep -q '^GRUB_CMDLINE_LINUX_DEFAULT=' /etc/default/grub || \
+            echo 'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"' >> /etc/default/grub
+        update-grub || true
+        update-initramfs -u || true
+    fi
 fi
 #DEBHELPER#
 exit 0

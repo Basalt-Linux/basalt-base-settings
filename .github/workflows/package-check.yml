@@ -30,3 +30,4 @@ jobs:
           echo "$contents" | grep -q 'usr/share/basalt-base-settings/motd'
           echo "$contents" | grep -q 'usr/share/basalt/branding/basalt-logo.txt'
           echo "$contents" | grep -q 'etc/xdg/fastfetch/config.jsonc'
+          echo "$contents" | grep -q 'usr/share/basalt-base-settings/lsb-release'

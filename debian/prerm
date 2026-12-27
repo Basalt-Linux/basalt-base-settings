@@ -3,7 +3,7 @@ set -e
 
 # Give the original system files back.
 if [ "$1" = "remove" ]; then
-    for f in os-release motd issue lsb-release; do
+    for f in os-release motd issue issue.net lsb-release; do
         rm -f /etc/$f
         dpkg-divert --package basalt-base-settings --remove --rename /etc/$f
     done

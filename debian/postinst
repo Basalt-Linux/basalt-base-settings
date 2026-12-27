@@ -31,6 +31,18 @@ if [ "$1" = "configure" ]; then
         sed -i 's/^GRUB_TERMINAL_OUTPUT=.*/GRUB_TERMINAL_OUTPUT="console"/' /etc/default/grub
         grep -q '^GRUB_TERMINAL_OUTPUT=' /etc/default/grub || \
             echo 'GRUB_TERMINAL_OUTPUT="console"' >> /etc/default/grub
+        sed -i '/^GRUB_BACKGROUND=/d; /^GRUB_THEME=/d' /etc/default/grub
+        echo 'GRUB_BACKGROUND=""' >> /etc/default/grub
+        echo 'GRUB_THEME=""' >> /etc/default/grub
+        cat > /etc/grub.d/06_basalt_plain <<'GRUBPLAIN'
+#!/bin/sh
+cat <<'EOF'
+set background_color=black
+set color_normal=white/black
+set color_highlight=black/light-gray
+EOF
+GRUBPLAIN
+        chmod +x /etc/grub.d/06_basalt_plain
         if command -v update-grub >/dev/null 2>&1; then
             update-grub || true
         fi

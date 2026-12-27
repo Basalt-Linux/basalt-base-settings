@@ -32,3 +32,5 @@ jobs:
           echo "$contents" | grep -q 'etc/xdg/fastfetch/config.jsonc'
           echo "$contents" | grep -q 'usr/share/basalt-base-settings/lsb-release'
           echo "$contents" | grep -q 'usr/share/basalt-base-settings/issue.net'
+          echo "$contents" | grep -q 'etc/profile.d/basalt.sh'
+

@@ -1,0 +1,7 @@
+*.deb
+*.buildinfo
+*.changes
+debian/.debhelper/
+debian/basalt-base-settings/
+debian/files
+debian/*.substvars

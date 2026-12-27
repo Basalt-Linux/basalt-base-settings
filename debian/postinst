@@ -1,18 +1,23 @@
 #!/bin/sh
 set -e
+
 if [ "$1" = "configure" ]; then
-    rm -f /etc/os-release
+    # System name, login screen name and welcome message.
     cp /usr/share/basalt-base-settings/os-release /etc/os-release
-    cp /usr/share/basalt-base-settings/motd /etc/motd
     cp /usr/share/basalt-base-settings/issue /etc/issue
+    cp /usr/share/basalt-base-settings/motd /etc/motd
+
+    # Computer name, only when none was chosen during install.
     if [ ! -s /etc/hostname ] || grep -qx debian /etc/hostname; then
         echo basalt > /etc/hostname
     fi
-    # Boot splash branding.
+
+    # Boot splash theme.
     if command -v plymouth-set-default-theme >/dev/null 2>&1; then
         plymouth-set-default-theme basalt || true
     fi
-    # Boot menu branding: system name and splash screen.
+
+    # Boot menu name and splash screen.
     if [ -f /etc/default/grub ]; then
         sed -i 's/^GRUB_DISTRIBUTOR=.*/GRUB_DISTRIBUTOR="Basalt Server"/' /etc/default/grub
         grep -q '^GRUB_DISTRIBUTOR=' /etc/default/grub || \
@@ -20,9 +25,15 @@ if [ "$1" = "configure" ]; then
         sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/' /etc/default/grub
         grep -q '^GRUB_CMDLINE_LINUX_DEFAULT=' /etc/default/grub || \
             echo 'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"' >> /etc/default/grub
-        update-grub || true
+        if command -v update-grub >/dev/null 2>&1; then
+            update-grub || true
+        fi
+    fi
+
+    if command -v update-initramfs >/dev/null 2>&1; then
         update-initramfs -u || true
     fi
 fi
+
 #DEBHELPER#
 exit 0

@@ -1,5 +1,14 @@
+basalt-base-settings (1.0-2) trixie; urgency=medium
+
+  * System files are diverted, so removing the package restores
+    the original files.
+  * Declare plymouth, theme and fastfetch dependencies.
+  * Add package check workflow.
+
+ -- Basalt Linux  Sun, 27 Dec 2026 06:45:00 +0500
+
 basalt-base-settings (1.0-1) trixie; urgency=medium
 
   * Initial release for Basalt Server 1.0.
 
- -- Basalt Linux <basalt@localhost>  Sat, 26 Dec 2026 18:00:00 +0500
+ -- Basalt Linux  Sat, 26 Dec 2026 18:00:00 +0500

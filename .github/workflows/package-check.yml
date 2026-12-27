@@ -1,0 +1,32 @@
+name: Package check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    container: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential debhelper dpkg-dev
+      - name: Build package
+        run: ./debian/rules binary
+      - name: Check package contents
+        run: |
+          ls -l ../basalt-base-settings_*_all.deb
+          dpkg-deb --contents ../basalt-base-settings_*_all.deb
+          dpkg-deb --field ../basalt-base-settings_*_all.deb Maintainer Depends
+          contents=$(dpkg-deb --contents ../basalt-base-settings_*_all.deb)
+          echo "$contents" | grep -q 'usr/share/basalt-base-settings/os-release'
+          echo "$contents" | grep -q 'usr/share/basalt-base-settings/issue'
+          echo "$contents" | grep -q 'usr/share/basalt-base-settings/motd'
+          echo "$contents" | grep -q 'usr/share/basalt/branding/basalt-logo.txt'
+          echo "$contents" | grep -q 'etc/xdg/fastfetch/config.jsonc'

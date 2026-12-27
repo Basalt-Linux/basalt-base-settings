@@ -8,7 +8,8 @@ Homepage: https://basaltlinux.gitlab.io
 
 Package: basalt-base-settings
 Architecture: all
-Depends: ${misc:Depends}
+Depends: ${misc:Depends}, plymouth, basalt-plymouth-theme, fastfetch
 Description: Basalt Server base settings and branding
- Sets the system name, terminal banner and login message
- for Basalt Server.
+ Sets the system name, login screen name, welcome message,
+ terminal logo and fastfetch setting, computer name, boot
+ splash theme and boot menu name for Basalt Server.

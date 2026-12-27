@@ -1,0 +1,16 @@
+#!/bin/sh
+set -e
+
+# Divert the original system files so they come back when this
+# package is removed.
+if [ "$1" = "install" ] || [ "$1" = "upgrade" ]; then
+    for f in os-release motd issue; do
+        if [ "$(dpkg-divert --listpackage /etc/$f)" != "basalt-base-settings" ]; then
+            dpkg-divert --package basalt-base-settings --add --rename \
+                --divert /etc/$f.basalt-diverted /etc/$f
+        fi
+    done
+fi
+
+#DEBHELPER#
+exit 0

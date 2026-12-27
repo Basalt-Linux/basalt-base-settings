@@ -12,4 +12,6 @@ Depends: ${misc:Depends}, plymouth, basalt-plymouth-theme, fastfetch
 Description: Basalt Server base settings and branding
  Sets the system name, login screen name, welcome message,
  terminal logo and fastfetch setting, computer name, boot
- splash theme and boot menu name for Basalt Server.
+ splash theme, boot menu name and terminal theme for
+ Basalt Server.
+

@@ -1,0 +1,25 @@
+# Boot menu background picture. Menu entries stay default;
+# the menu sits inside the transparent box in the picture.
+title-text: ""
+desktop-image: "grub-background.png"
+desktop-color: "#000000"
+terminal-font: "Unifont Regular 16"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
+terminal-border: "0"
+
++ boot_menu {
+  left = 25%
+  width = 50%
+  top = 27%
+  height = 46%
+  item_font = "Unifont Regular 16"
+  item_color = "#ffffff"
+  selected_item_color = "#ffffff"
+  selected_item_pixmap_style = "select_*.png"
+  item_height = 24
+  item_padding = 4
+  item_spacing = 4
+}

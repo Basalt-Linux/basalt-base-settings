@@ -27,24 +27,17 @@ if [ "$1" = "configure" ]; then
         sed -i 's/^GRUB_CMDLINE_LINUX_DEFAULT=.*/GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"/' /etc/default/grub
         grep -q '^GRUB_CMDLINE_LINUX_DEFAULT=' /etc/default/grub || \
             echo 'GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"' >> /etc/default/grub
-        # Plain black boot menu, no coloured theme.
-        sed -i 's/^GRUB_TERMINAL_OUTPUT=.*/GRUB_TERMINAL_OUTPUT="console"/' /etc/default/grub
-        grep -q '^GRUB_TERMINAL_OUTPUT=' /etc/default/grub || \
-            echo 'GRUB_TERMINAL_OUTPUT="console"' >> /etc/default/grub
-        sed -i '/^GRUB_BACKGROUND=/d; /^GRUB_THEME=/d' /etc/default/grub
-        echo 'GRUB_BACKGROUND=""' >> /etc/default/grub
-        echo 'GRUB_THEME=""' >> /etc/default/grub
-        cat > /etc/grub.d/06_basalt_plain <<'GRUBPLAIN'
-#!/bin/sh
-cat <<'EOF'
-set background_color=black
-set color_normal=white/black
-set color_highlight=black/light-gray
-set menu_color_normal=white/black
-set menu_color_highlight=black/light-gray
-EOF
-GRUBPLAIN
-        chmod +x /etc/grub.d/06_basalt_plain
+        # Graphical boot menu with our background picture. The
+        # theme only sets the picture and menu position; entries
+        # stay default.
+        cp /usr/share/grub/themes/basalt/grub-theme.txt \
+            /usr/share/grub/themes/basalt/theme.txt
+        sed -i '/^GRUB_TERMINAL_OUTPUT=/d' /etc/default/grub
+        sed -i '/^GRUB_BACKGROUND=/d; /^GRUB_THEME=/d; /^GRUB_GFXMODE=/d' /etc/default/grub
+        echo 'GRUB_BACKGROUND="/usr/share/grub/themes/basalt/grub-background.png"' >> /etc/default/grub
+        echo 'GRUB_THEME="/usr/share/grub/themes/basalt/theme.txt"' >> /etc/default/grub
+        echo 'GRUB_GFXMODE="auto"' >> /etc/default/grub
+        rm -f /etc/grub.d/06_basalt_plain
         if command -v update-grub >/dev/null 2>&1; then
             update-grub || true
         fi

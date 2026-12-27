@@ -1,3 +1,9 @@
+basalt-base-settings (1.0-6) trixie; urgency=medium
+
+  * Add boot menu background picture for the installed system.
+
+ -- Basalt Linux  Sun, 27 Dec 2026 11:24:00 +0500
+
 basalt-base-settings (1.0-5) trixie; urgency=medium
 
   * Do not divert system files that do not exist yet, so the

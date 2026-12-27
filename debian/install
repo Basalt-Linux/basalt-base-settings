@@ -4,3 +4,4 @@ files/issue usr/share/basalt-base-settings/
 files/basalt-logo.txt usr/share/basalt/branding/
 files/fastfetch/config.jsonc etc/xdg/fastfetch/
 files/lsb-release usr/share/basalt-base-settings/
+files/issue.net usr/share/basalt-base-settings/
